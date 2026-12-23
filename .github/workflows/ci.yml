@@ -1,0 +1,84 @@
+# Checks every pull request before it lands: builds every target, runs the
+# checks that need no controller, and compiles the installer.
+#
+# Nothing here is signed or published; release.yml does that.
+#
+# A green run means the logic is right and the project packages. It says
+# nothing about real hardware: talking to the controller, the virtual gamepad
+# and the device restart helper still have to be tried by hand.
+
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# A newer push to the same pull request makes the older run pointless.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  BUILD_DIR: build\release\Release
+  VIGEM_FILE: ViGEmBus_1.22.0_x64_x86_arm64.exe
+  VIGEM_URL: https://github.com/nefarius/ViGEmBus/releases/download/v1.22.0/ViGEmBus_1.22.0_x64_x86_arm64.exe
+  VIGEM_SHA256: 89220a7865076b342892f98865f3499fb7c4cfd673159e89d352c360fd014c6a
+
+jobs:
+  build:
+    name: Build and test
+    runs-on: windows-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: pwsh
+
+    steps:
+      - uses: actions/checkout@v5
+
+      # The build preset names only the shipped targets, so this builds the
+      # directory instead: a diagnostic that stops compiling should fail too.
+      - name: Build all targets
+        run: |
+          cmake --preset release
+          if ($LASTEXITCODE -ne 0) { throw 'Configure failed' }
+          cmake --build build/release --config Release --parallel
+          if ($LASTEXITCODE -ne 0) { throw 'Build failed' }
+
+      # All of them run even after a failure, so one run reports everything.
+      - name: Run checks
+        run: |
+          $failed = @()
+          foreach ($check in 'BindingCodecProbe', 'TriggerDetectorProbe', 'ControllerNodeProbe',
+                             'StickDeadzoneProbe', 'TrackpadDirectionProbe') {
+            Write-Host "::group::$check"
+            & "$env:BUILD_DIR\$check.exe"
+            $code = $LASTEXITCODE
+            Write-Host '::endgroup::'
+            if ($code -ne 0) {
+              Write-Host "::error::$check failed with exit code $code"
+              $failed += $check
+            }
+          }
+          if ($failed) { throw "Failed: $($failed -join ', ')" }
+          exit 0
+
+      - name: Fetch ViGEmBus installer
+        run: |
+          Invoke-WebRequest $env:VIGEM_URL -OutFile "resources\$env:VIGEM_FILE"
+          $hash = (Get-FileHash "resources\$env:VIGEM_FILE" -Algorithm SHA256).Hash
+          if ($hash -ne $env:VIGEM_SHA256) { throw "ViGEmBus hash mismatch: got $hash" }
+
+      - name: Compile installer
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) {
+            choco install innosetup -y --no-progress
+            if ($LASTEXITCODE -ne 0) { throw 'Inno Setup install failed' }
+          }
+          & $iscc resources\InnoInstallerScript.iss
+          if ($LASTEXITCODE -ne 0) { throw "ISCC failed with exit code $LASTEXITCODE" }
