@@ -2,16 +2,6 @@ name: Bug report
 description: Something isn't working the way it should
 labels: [bug]
 body:
-  - type: markdown
-    attributes:
-      value: |
-        **Two known problems to check first**
-
-        - **SteamlessController runs, but turning it on does nothing.** Windows Defender has been known to quarantine `SteamlessDeviceCycle.exe`. Look in Windows Security under **Virus & threat protection > Protection history**.
-        - **Steam says "Controller Disconnected" while the controller is wired and still works.** This is already tracked in [#127](https://github.com/ddeverill/SteamlessController/issues/127).
-
-        Issues are public. Look over any log or screenshot before you attach it.
-
   - type: input
     id: version
     attributes:
