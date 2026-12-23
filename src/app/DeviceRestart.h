@@ -133,8 +133,8 @@ bool HasPendingDisable();
 // human-readable summary for the event log.
 int ReconcilePendingDisables(std::wstring* report = nullptr);
 
-// Any Valve controller devnode sitting in CM_PROB_DISABLED, whoever switched it
-// off — us, Device Manager, or a tool that hides HID devices. Returns an empty
+// Any controller devnode (see IsControllerInstanceId) sitting in
+// CM_PROB_DISABLED, whoever switched it off — us, Device Manager, or a tool that hides HID devices. Returns an empty
 // string when nothing is disabled.
 //
 // A disabled devnode publishes no interfaces, so from inside this app it is
