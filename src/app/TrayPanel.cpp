@@ -603,8 +603,10 @@ struct TrayPanel::Impl : PanelAccessibility::Host {
         lo.div2 = y;  y += 1.f;
         y += 6.f;
         lo.rowAct[lo.rowCount++] = Action::Startup;
-        if (model.manual || launchT > 0.f) lo.rowAct[lo.rowCount++] = Action::EnableOnLaunch;
         lo.rowAct[lo.rowCount++] = Action::Notifications;
+        // Last, so that coming and going with Manual mode it grows off the end of
+        // the list instead of pushing the rows apart from the middle.
+        if (model.manual || launchT > 0.f) lo.rowAct[lo.rowCount++] = Action::EnableOnLaunch;
         for (int i = 0; i < lo.rowCount; ++i) {
             const bool launch = (lo.rowAct[i] == Action::EnableOnLaunch);
             const float h = launch ? 40.f * launchT : 40.f;

@@ -383,8 +383,8 @@ void RunAccessibilityClient(HWND hwnd, const std::vector<TrayPanel::Action>& see
         { L"Control mode",               UIA_GroupControlTypeId },
         { L"Customize Controls",         UIA_ButtonControlTypeId },
         { L"Start with Windows",         UIA_CheckBoxControlTypeId },
-        { L"Enable on Launch",           UIA_CheckBoxControlTypeId },
         { L"Show Notifications",         UIA_CheckBoxControlTypeId },
+        { L"Enable on Launch",           UIA_CheckBoxControlTypeId },
         { L"Event log",                  UIA_ButtonControlTypeId },
         { L"Exit",                       UIA_ButtonControlTypeId },
     };
