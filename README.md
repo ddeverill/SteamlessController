@@ -1,19 +1,19 @@
 # SteamlessController
 
-A lightweight Windows system tray app that lets you use a **Steam Controller** as a standard gamepad — without Steam running.
+A lightweight Windows system tray app that lets you use a **Steam Controller** as a standard gamepad - without Steam running.
 
 <img width="263" height="154" alt="image" src="https://github.com/user-attachments/assets/7f4a63f6-b700-47dd-aeac-1fa8f78fcd04" />
 
-When **Steamless Mode** is active, the app disables the controller's built-in keyboard/mouse emulation (lizard mode) and exposes it as a virtual Xbox 360 controller (or PlayStation controller) via [ViGEmBus](https://github.com/nefarius/ViGEmBus), making it compatible with any game that supports the Xbox or PlayStation controller.
+When **Steamless Mode** is active, the app disables the controller's built-in keyboard/mouse emulation (lizard mode) and exposes it as a virtual Xbox controller (or PlayStation controller) via [ViGEmBus](https://github.com/nefarius/ViGEmBus), making it compatible with any game that supports Xbox or PlayStation controllers.
 
 ## Features
 
 - Supports all connection modes! Puck, wired, and Bluetooth!
 - Runs alongside Steam! No need to close Steam to toggle modes or force you to use your PC in a weird way.
-- Brand new extensive remapping controls for back buttons and trackpads. Save custom mappings and load them per game!
-- Use a trackpad as a **directional pad** — press its outer edge for a direction and its middle for a button of its own — or as a **single button**. Each direction, the click and a tap are all rebindable.
-- Enable/Disable manually, or use new auto modes to turn on / off when it makes sense.
-- **Steam + Y turns the controller off**, just like it does under Steam (puck and Bluetooth; a controller on a cable is powered by it and stays on).
+- Brand new extensive remapping controls for back buttons and trackpads. Save custom mappings and automatically load them per game!
+- Use the trackpad as a **directional pad** — press its outer edge for a direction and its middle for a button of its own — or as a **single button**. Each direction, the click and a tap are all rebindable.
+- Auto modes mean the app turns on when you want it, and off when you don't. Or, use manual control to turn on and off when you want.
+- **Steam + Y turns the controller off**, just like it does under Steam.
 - Start on launch, suppress notifications, make this utility your own.
 
 <img width="478" height="373" alt="image" src="https://github.com/user-attachments/assets/171522c4-71a3-46ff-bfa1-d7c5d4b845c6" />
@@ -35,7 +35,7 @@ When **Steamless Mode** is active, the app disables the controller's built-in ke
 ## Building
 
 ```bat
-git clone https://github.com/your-username/SteamlessController.git
+git clone https://github.com/ddeverill/SteamlessController.git
 cd SteamlessController
 cmake -B build
 cmake --build build --target SteamlessController
@@ -76,6 +76,8 @@ The filename must match `#define ViGEmSetup` at the top of the script. Inno reso
 
 ## CMake Targets
 
+During development, I leveraged a number of small tools to help decode what buttons were mapped to, how parts of the Steam Controller device acquisition process worked, etc. These might be useful to you as well, feel free to build them and use them without needing to reinvent the wheel.
+
 | Target | Description |
 |---|---|
 | `SteamlessController` | Main system tray application |
@@ -99,8 +101,8 @@ A profile can be attached to one game instead of applying everywhere. The game
 is chosen from a picker that draws on several sources at once: both Start Menu
 and both Desktop shortcut folders, the installed MSIX/Store package list, Steam's
 own manifests, and the records kept by the Epic Games Store, GOG Galaxy, Ubisoft
-Connect and Battle.net. Anything none of those know about — a portable build, an
-emulator, an itch.io download — can be added by hand, either by picking it out of
+Connect and Battle.net. Anything none of those know about - a portable build, an
+emulator, an itch.io download - can be added by hand, either by picking it out of
 the applications currently running or by browsing to its `.exe`.
 
 Whichever profile applies is decided by what is in the *foreground*, not by what
