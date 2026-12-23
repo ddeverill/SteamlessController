@@ -1,12 +1,11 @@
 #include "DeviceRestart.h"
+#include "ControllerNodeId.h"
 #include <SetupAPI.h>
 #include <algorithm>
 #include <cfgmgr32.h>
 #include <cstdio>
 #include <io.h>
-#include <shlwapi.h>
 #include <vector>
-#pragma comment(lib, "shlwapi.lib")
 
 namespace DeviceRestart {
 
@@ -634,8 +633,7 @@ std::wstring FindDisabledControllerNode() {
             continue;
 
         for (const wchar_t* id = buf.data(); *id; id += wcslen(id) + 1) {
-            // Valve's vendor ID, however the enumerator spells the token.
-            if (!StrStrIW(id, L"VID_28DE") && !StrStrIW(id, L"VID&0228DE")) continue;
+            if (!IsControllerInstanceId(id)) continue;
 
             DEVINST devInst = 0;
             if (CM_Locate_DevNodeW(&devInst, const_cast<DEVINSTID_W>(id),

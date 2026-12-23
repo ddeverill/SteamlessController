@@ -110,6 +110,17 @@ if (MSVC)
     set_target_properties(TriggerDetectorProbe PROPERTIES LINK_FLAGS_DEBUG "/SUBSYSTEM:CONSOLE")
 endif()
 
+# Which devnodes count as the controller when looking for a disabled one.
+# No controller needed.
+add_executable(ControllerNodeProbe
+    src/probe/ControllerNodeProbe.cpp
+)
+target_include_directories(ControllerNodeProbe PRIVATE src)
+if (MSVC)
+    target_compile_options(ControllerNodeProbe PRIVATE /W4 /WX /utf-8)
+    set_target_properties(ControllerNodeProbe PROPERTIES LINK_FLAGS_DEBUG "/SUBSYSTEM:CONSOLE")
+endif()
+
 # Virtual gamepad bus probe — dumps every bus the ViGEm client can see, which
 # is the one question a "vigem_connect failed" report cannot answer on its own
 add_executable(ViGEmBusProbe
