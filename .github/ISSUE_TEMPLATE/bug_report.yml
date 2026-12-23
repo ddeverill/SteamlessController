@@ -1,0 +1,91 @@
+name: Bug report
+description: Something isn't working the way it should
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Two known problems to check first**
+
+        - **SteamlessController runs, but turning it on does nothing.** Windows Defender has been known to quarantine `SteamlessDeviceCycle.exe`. Look in Windows Security under **Virus & threat protection > Protection history**.
+        - **Steam says "Controller Disconnected" while the controller is wired and still works.** This is already tracked in [#127](https://github.com/ddeverill/SteamlessController/issues/127).
+
+        Issues are public. Look over any log or screenshot before you attach it.
+
+  - type: input
+    id: version
+    attributes:
+      label: SteamlessController version
+      placeholder: "2.0"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: connection
+    attributes:
+      label: How is the controller connected?
+      description: Pick every connection where you see the problem.
+      multiple: true
+      options:
+        - Puck (wireless dongle)
+        - Wired (USB cable)
+        - Bluetooth
+    validations:
+      required: true
+
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Control mode
+      description: The mode selected in the tray panel.
+      options:
+        - Manual
+        - Steam
+        - In game
+        - Profile
+        - Not sure
+    validations:
+      required: true
+
+  - type: dropdown
+    id: steam
+    attributes:
+      label: Was Steam running?
+      options:
+        - "Yes"
+        - "No"
+        - Not sure
+    validations:
+      required: true
+
+  - type: input
+    id: game
+    attributes:
+      label: Game or app affected
+      description: Leave empty if it happens everywhere.
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. ...
+        2. ...
+        3. ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: log
+    attributes:
+      label: Event log
+      description: >-
+        Please include this if you can, it often shows the cause. Open it with the
+        **Event log** button in the tray panel, then drag the file here or paste its contents.

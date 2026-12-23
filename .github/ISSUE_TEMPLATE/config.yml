@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: README
+    url: https://github.com/ddeverill/SteamlessController#readme
+    about: Features, requirements and how it works
+  - name: Latest release
+    url: https://github.com/ddeverill/SteamlessController/releases/latest
+    about: Check you're on the newest version
