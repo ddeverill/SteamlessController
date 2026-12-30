@@ -119,9 +119,11 @@ saved identity can take.
 
 ## Code signing policy
 
+Note: While we've been approved for signing by our fantastic partners at SignPath, we're still pending our final production signature. Right now, debug builds are signed with a debug signature, and while the production build pipeline is set up, the final signature isn't live yet, so that path will fail. I'll update this readme when it's live!
+
 Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by [SignPath Foundation](https://signpath.org).
 
-Releases are built and signed by the [Release workflow](.github/workflows/release.yml) from this repository's source. Only this project's own executables and installer are signed. The bundled ViGEmBus installer is signed by its own publisher and passes through unchanged.
+Releases will be built and signed by the [Release workflow](.github/workflows/release.yml) from this repository's source. Only this project's own executables and installer will be signed. The bundled ViGEmBus installer is signed by its own publisher and passes through unchanged.
 
 Team roles:
 
